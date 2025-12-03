@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mucho × Netflix | Play on Netflix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-red-dark: #B20710;
+            --netflix-black: #141414;
+            --netflix-dark: #1a1a1a;
+            --netflix-gray: #808080;
+            --netflix-light: #e5e5e5;
+            --accent-amber: #FF6B35;
+            --accent-gold: #FFB800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--netflix-black);
+            color: var(--netflix-light);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Presentation Container */
+        .presentation {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Individual Slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 100px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(100px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100px);
+        }
+
+        /* Slide Content */
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Typography */
+        .eyebrow {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--netflix-red);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--netflix-light);
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--netflix-gray);
+            margin-bottom: 20px;
+        }
+
+        .lead {
+            font-size: 24px;
+            color: var(--netflix-light);
+        }
+
+        .highlight {
+            color: var(--netflix-red);
+            font-weight: 600;
+        }
+
+        .text-white {
+            color: #fff;
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--netflix-gray);
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 8px;
+            height: 8px;
+            background: var(--netflix-red);
+            border-radius: 50%;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--netflix-dark);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--netflix-red);
+            transform: translateY(-4px);
+        }
+
+        .card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--netflix-red);
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* Concept Slide Special */
+        .concept-title {
+            font-size: 120px;
+            font-weight: 900;
+            letter-spacing: -4px;
+            background: linear-gradient(135deg, var(--netflix-red) 0%, var(--accent-amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+        }
+
+        /* Pillar Cards */
+        .pillar {
+            background: linear-gradient(135deg, var(--netflix-dark) 0%, #222 100%);
+            border-left: 4px solid var(--netflix-red);
+            padding: 32px;
+            margin-bottom: 24px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .pillar h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--netflix-red);
+            margin-bottom: 8px;
+        }
+
+        .pillar p {
+            font-size: 16px;
+            margin-bottom: 0;
+            color: var(--netflix-light);
+        }
+
+        /* Journey Steps */
+        .journey {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .journey-step {
+            flex: 1;
+            background: var(--netflix-dark);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .journey-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--netflix-red);
+        }
+
+        .journey-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--netflix-red);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .journey-step h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--netflix-red);
+            margin-bottom: 8px;
+        }
+
+        .journey-step p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* Campaign Cards */
+        .campaign-card {
+            background: var(--netflix-dark);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .campaign-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--netflix-red), var(--accent-amber));
+        }
+
+        .campaign-card .quote {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .campaign-card .cta {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--netflix-red);
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            margin-top: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--netflix-red);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            text-align: left;
+        }
+
+        td {
+            padding: 16px 20px;
+            font-size: 16px;
+            border-bottom: 1px solid #333;
+            background: var(--netflix-dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 40px;
+        }
+
+        .phase {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .phase-marker {
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .phase-marker span {
+            display: inline-block;
+            background: var(--netflix-red);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .phase-content {
+            flex: 1;
+            padding-left: 30px;
+            border-left: 2px solid #333;
+        }
+
+        .phase-content h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .phase-content ul li {
+            font-size: 16px;
+            color: var(--netflix-gray);
+        }
+
+        /* Cover Slide */
+        .cover-slide {
+            background: linear-gradient(135deg, var(--netflix-black) 0%, #1a0a0a 100%);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+        }
+
+        .cover-slide h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .tagline {
+            font-size: 24px;
+            color: var(--netflix-gray);
+            font-weight: 300;
+        }
+
+        .confidential {
+            position: absolute;
+            bottom: 40px;
+            font-size: 12px;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Final Slide */
+        .final-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #1a0505 0%, var(--netflix-black) 100%);
+        }
+
+        .final-slide h2 {
+            font-size: 56px;
+            margin-bottom: 30px;
+        }
+
+        .final-slide p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--netflix-red);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 20px 48px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--netflix-red-dark);
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--netflix-dark);
+            border: 1px solid #444;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: var(--netflix-red);
+            border-color: var(--netflix-red);
+        }
+
+        .slide-counter {
+            font-size: 14px;
+            color: var(--netflix-gray);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--netflix-red);
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        /* Mucho Logo */
+        .mucho-logo {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            z-index: 100;
+        }
+
+        /* Threshold Animation Demo */
+        .threshold-demo {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(90deg,
+                var(--netflix-black) 0%,
+                var(--netflix-black) 40%,
+                var(--netflix-red) 48%,
+                var(--netflix-red) 52%,
+                var(--netflix-dark) 60%,
+                var(--netflix-dark) 100%
+            );
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .threshold-demo::before {
+            content: 'WATCH';
+            position: absolute;
+            left: 15%;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            opacity: 0.5;
+        }
+
+        .threshold-demo::after {
+            content: 'PLAY';
+            position: absolute;
+            right: 15%;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            opacity: 0.5;
+        }
+
+        .threshold-glow {
+            position: absolute;
+            left: 48%;
+            width: 4%;
+            height: 100%;
+            background: var(--netflix-red);
+            box-shadow: 0 0 60px 30px rgba(229, 9, 20, 0.4);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 60px 30px rgba(229, 9, 20, 0.4); }
+            50% { box-shadow: 0 0 80px 40px rgba(229, 9, 20, 0.6); }
+        }
+
+        /* Color Swatches */
+        .color-swatches {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .swatch {
+            text-align: center;
+        }
+
+        .swatch-color {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .swatch-label {
+            font-size: 12px;
+            color: var(--netflix-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .slide {
+                padding: 40px 60px;
+            }
+            h1 { font-size: 48px; }
+            h2 { font-size: 36px; }
+            .concept-title { font-size: 80px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; gap: 30px; }
+            .journey { flex-direction: column; }
+            .journey-step::after { display: none; }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide.active .eyebrow { animation: fadeIn 0.6s ease 0.1s forwards; opacity: 0; }
+        .slide.active h1, .slide.active h2 { animation: fadeIn 0.6s ease 0.2s forwards; opacity: 0; }
+        .slide.active p { animation: fadeIn 0.6s ease 0.3s forwards; opacity: 0; }
+        .slide.active .card, .slide.active .pillar { animation: fadeIn 0.6s ease 0.4s forwards; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+    <div class="mucho-logo">Mucho</div>
+
+    <div class="presentation">
+        <!-- Slide 1: Cover -->
+        <div class="slide cover-slide active" data-slide="1">
+            <div class="slide-content" style="text-align: center;">
+                <div class="logo">Mucho</div>
+                <h1>From Watching to Playing:<br>One Netflix</h1>
+                <p class="tagline">A brand identity system for Netflix's interactive future</p>
+                <p class="confidential">Confidential | December 2025</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Brief -->
+        <div class="slide" data-slide="2">
+            <div class="slide-content">
+                <p class="eyebrow">We Understand the Brief</p>
+                <h2>Netflix isn't launching a gaming platform.</h2>
+                <p class="lead">Netflix is expanding what "entertainment" means—from passive to participatory, from watching stories to <span class="highlight">living inside them.</span></p>
+
+                <div class="card-grid" style="grid-template-columns: 1fr 1fr; margin-top: 50px;">
+                    <div class="card">
+                        <h4>The Challenge</h4>
+                        <ul>
+                            <li>Create a brand identity that feels native, not bolted-on</li>
+                            <li>Differentiate from the existing "Play" button</li>
+                            <li>Build a system that scales to tomorrow's interactive everything</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Our Answer</h4>
+                        <p class="text-white" style="font-size: 18px; color: #fff;">A unified interaction layer that makes Netflix feel like one seamless entertainment universe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: The Real Problem -->
+        <div class="slide" data-slide="3">
+            <div class="slide-content">
+                <p class="eyebrow">The Real Problem</p>
+                <h2>Everyone's asking:<br>"How do we brand Netflix Games?"</h2>
+                <h3 style="color: var(--netflix-red); margin-top: 30px;">The right question: "How do we make interaction invisible?"</h3>
+
+                <p style="margin-top: 30px;">The most successful platform evolutions don't announce themselves. They just <em>work</em>.</p>
+
+                <ul style="margin-top: 30px;">
+                    <li>When Netflix moved from DVDs to streaming, you didn't "launch the streaming app." You just watched.</li>
+                    <li>When Netflix added downloads, you didn't "enter offline mode." You just watched.</li>
+                    <li><strong style="color: #fff;">Play on Netflix should feel the same.</strong> You don't "switch to gaming mode." You just... keep going.</li>
+                </ul>
+
+                <p style="margin-top: 40px; font-size: 24px; color: #fff;">The brand challenge isn't differentiation. It's <span class="highlight">integration</span>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Strategic Position -->
+        <div class="slide" data-slide="4">
+            <div class="slide-content">
+                <p class="eyebrow">Our Strategic Position</p>
+                <h2>"Play" is not a destination.<br>It's a continuation.</h2>
+
+                <div class="two-col" style="margin-top: 40px;">
+                    <div>
+                        <p>Most gaming brands create separation:</p>
+                        <ul>
+                            <li>PlayStation says "enter our world"</li>
+                            <li>Xbox says "power your dreams"</li>
+                            <li>Nintendo says "play together"</li>
+                        </ul>
+                        <p style="margin-top: 20px;">They all position gaming as a <em>departure</em> from regular life.</p>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #1a0505 0%, var(--netflix-dark) 100%); border-color: var(--netflix-red);">
+                        <h4>Netflix Should Do The Opposite</h4>
+                        <h3 style="color: #fff;">Play on Netflix = The story doesn't stop. It deepens.</h3>
+                        <p style="color: var(--netflix-light);">You're not leaving Netflix to play a game. You're going further into the story you already love.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: The Concept -->
+        <div class="slide" data-slide="5" style="text-align: center;">
+            <div class="slide-content">
+                <p class="eyebrow">The Concept</p>
+                <div class="concept-title">KEEP GOING</div>
+                <p class="lead" style="max-width: 700px; margin: 0 auto;">A brand idea built on continuation, not interruption.</p>
+
+                <div class="card-grid" style="margin-top: 50px; text-align: left;">
+                    <div class="card">
+                        <p style="color: #fff; margin-bottom: 0;">The seamless transition from watch to play</p>
+                    </div>
+                    <div class="card">
+                        <p style="color: #fff; margin-bottom: 0;">The Netflix behavior of "one more episode" extended to "one more level"</p>
+                    </div>
+                    <div class="card">
+                        <p style="color: #fff; margin-bottom: 0;">The inclusive invitation (no gamer identity required)</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 50px; font-size: 20px;">It's not a tagline. It's a <span class="highlight">design principle</span>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Identity System -->
+        <div class="slide" data-slide="6">
+            <div class="slide-content">
+                <p class="eyebrow">The Identity System</p>
+                <h2>Three pillars of the "Keep Going" brand</h2>
+
+                <div style="margin-top: 40px;">
+                    <div class="pillar">
+                        <h4>1. The Threshold</h4>
+                        <p>A visual moment that signals the transition from passive to interactive. Not a hard cut—a <em>passage</em>. The screen doesn't change. It <em>opens</em>.</p>
+                    </div>
+                    <div class="pillar">
+                        <h4>2. The Pulse</h4>
+                        <p>A sonic and haptic signature. Shorter than Tudum. Anticipatory. The feeling of "something is about to happen" that you get in the best Netflix cold opens.</p>
+                    </div>
+                    <div class="pillar">
+                        <h4>3. The Thread</h4>
+                        <p>A visual through-line that connects every interactive surface—TV, phone controller, mobile app. One continuous experience across devices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: The Threshold Visual -->
+        <div class="slide" data-slide="7">
+            <div class="slide-content">
+                <p class="eyebrow">Visual Direction</p>
+                <h2>The Threshold</h2>
+                <h3>The transition should feel like entering, not switching.</h3>
+
+                <div class="threshold-demo" style="margin-top: 40px;">
+                    <div class="threshold-glow"></div>
+                </div>
+
+                <div class="two-col" style="margin-top: 40px;">
+                    <div>
+                        <p><strong style="color: #fff;">Visual concept:</strong> The Netflix red becomes a <em>threshold</em>—a luminous edge that the content passes through.</p>
+                    </div>
+                    <div>
+                        <p><span style="color: #666;">Not this:</span> A button that launches a separate app<br>
+                        <span style="color: var(--netflix-red);">This:</span> A doorway you walk through without breaking stride</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Color & Motion -->
+        <div class="slide" data-slide="8">
+            <div class="slide-content">
+                <p class="eyebrow">Visual Direction</p>
+                <h2>Color & Motion</h2>
+
+                <div class="two-col" style="margin-top: 40px;">
+                    <div>
+                        <h3>Color Palette</h3>
+                        <div class="color-swatches">
+                            <div class="swatch">
+                                <div class="swatch-color" style="background: var(--netflix-red);"></div>
+                                <div class="swatch-label">Netflix Red<br>Anchor</div>
+                            </div>
+                            <div class="swatch">
+                                <div class="swatch-color" style="background: linear-gradient(135deg, var(--netflix-red), var(--accent-amber));"></div>
+                                <div class="swatch-label">Interactive<br>Gradient</div>
+                            </div>
+                            <div class="swatch">
+                                <div class="swatch-color" style="background: var(--accent-amber);"></div>
+                                <div class="swatch-label">Amber Glow<br>Active State</div>
+                            </div>
+                        </div>
+                        <p>The combination signals "active" without losing brand recognition.</p>
+                    </div>
+                    <div>
+                        <h3>Motion Principles</h3>
+                        <ul>
+                            <li><strong style="color: #fff;">Forward momentum</strong> — never static</li>
+                            <li><strong style="color: #fff;">Depth and dimension</strong> — layers, not flat</li>
+                            <li><strong style="color: #fff;">Responsive</strong> — reacts to your input, acknowledges your presence</li>
+                        </ul>
+                        <p style="margin-top: 20px;"><strong>Typography:</strong> Netflix Sans remains primary. Interactive UI uses heavier weights for TV clarity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: The Pulse -->
+        <div class="slide" data-slide="9">
+            <div class="slide-content">
+                <p class="eyebrow">Sonic Identity</p>
+                <h2>The Pulse</h2>
+                <h3>The sound of "going deeper"</h3>
+
+                <div class="two-col" style="margin-top: 40px;">
+                    <div>
+                        <div class="card" style="margin-bottom: 20px;">
+                            <h4>Tudum</h4>
+                            <p style="color: #fff; margin-bottom: 0;">The sound of a story beginning</p>
+                        </div>
+                        <div class="card" style="border-color: var(--netflix-red); background: linear-gradient(135deg, #1a0505, var(--netflix-dark));">
+                            <h4>The Pulse</h4>
+                            <p style="color: #fff; margin-bottom: 0;">The sound of a story responding to you</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Characteristics</h3>
+                        <ul>
+                            <li>1.5 seconds (shorter than Tudum's 3 seconds)</li>
+                            <li>Rising tone (anticipation, not conclusion)</li>
+                            <li>Subtle haptic pairing on phone controller</li>
+                            <li>Variations for: game start, achievement, multiplayer join</li>
+                        </ul>
+                        <p style="margin-top: 20px; font-style: italic; color: var(--netflix-light);">"The breath before a drop. The moment before the beat kicks in. That split-second of here we go."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: The Thread -->
+        <div class="slide" data-slide="10">
+            <div class="slide-content">
+                <p class="eyebrow">Cross-Device Continuity</p>
+                <h2>The Thread</h2>
+                <h3>One experience, every screen</h3>
+
+                <p>The biggest UX risk: Play on Netflix feels like multiple disconnected products.</p>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <table>
+                        <tr>
+                            <th>Touchpoint</th>
+                            <th>Visual Thread</th>
+                        </tr>
+                        <tr>
+                            <td>TV browsing</td>
+                            <td>Threshold animation on game tiles</td>
+                        </tr>
+                        <tr>
+                            <td>TV gameplay</td>
+                            <td>Persistent subtle red edge frame</td>
+                        </tr>
+                        <tr>
+                            <td>Phone controller</td>
+                            <td>Matching glow on active controls</td>
+                        </tr>
+                        <tr>
+                            <td>Mobile app</td>
+                            <td>Same transition animation, scaled</td>
+                        </tr>
+                        <tr>
+                            <td>Marketing</td>
+                            <td>Threshold visual as hero element</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p style="margin-top: 30px; font-size: 20px; color: #fff;">The member never wonders <span class="highlight">"am I still on Netflix?"</span></p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Member Journey -->
+        <div class="slide" data-slide="11">
+            <div class="slide-content">
+                <p class="eyebrow">Application</p>
+                <h2>The Member Journey</h2>
+                <h3>From browse to play in one continuous flow</h3>
+
+                <div class="journey">
+                    <div class="journey-step">
+                        <span class="step-number">1</span>
+                        <h4>Discovery</h4>
+                        <p>Member sees a game tile. The Threshold glow subtly pulses.</p>
+                    </div>
+                    <div class="journey-step">
+                        <span class="step-number">2</span>
+                        <h4>Selection</h4>
+                        <p>The Threshold animation plays. The Pulse sounds.</p>
+                    </div>
+                    <div class="journey-step">
+                        <span class="step-number">3</span>
+                        <h4>Connect</h4>
+                        <p>Phone shows "Keep Going" with clear instruction.</p>
+                    </div>
+                    <div class="journey-step">
+                        <span class="step-number">4</span>
+                        <h4>Gameplay</h4>
+                        <p>Subtle red thread frame persists throughout.</p>
+                    </div>
+                    <div class="journey-step">
+                        <span class="step-number">5</span>
+                        <h4>Return</h4>
+                        <p>Reverse Threshold—seamless return to browse.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Marketing -->
+        <div class="slide" data-slide="12">
+            <div class="slide-content">
+                <p class="eyebrow">Application</p>
+                <h2>Marketing</h2>
+                <h3>How "Keep Going" shows up in the world</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 40px;">
+                    <div class="campaign-card">
+                        <p class="quote">"You watched the heist. Now pull it off."</p>
+                        <p style="font-size: 14px; color: #666; margin-bottom: 16px;">Money Heist Game</p>
+                        <p class="cta">Keep Going.</p>
+                    </div>
+                    <div class="campaign-card">
+                        <p class="quote">"You survived the Upside Down. Now fight back."</p>
+                        <p style="font-size: 14px; color: #666; margin-bottom: 16px;">Stranger Things Game</p>
+                        <p class="cta">Keep Going.</p>
+                    </div>
+                    <div class="campaign-card">
+                        <p class="quote">"You picked your adventure. Now live it."</p>
+                        <p style="font-size: 14px; color: #666; margin-bottom: 16px;">Interactive Titles</p>
+                        <p class="cta">Keep Going.</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 40px; text-align: center; font-size: 20px;">Every piece of content is an invitation to <span class="highlight">go deeper</span>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: What We'll Deliver -->
+        <div class="slide" data-slide="13">
+            <div class="slide-content">
+                <p class="eyebrow">Deliverables</p>
+                <h2>What We'll Deliver</h2>
+
+                <div class="timeline">
+                    <div class="phase">
+                        <div class="phase-marker"><span>Phase 1</span></div>
+                        <div class="phase-content">
+                            <h4>Foundation — Weeks 1-6</h4>
+                            <ul>
+                                <li>Brand strategy document</li>
+                                <li>"Keep Going" concept refinement with Netflix team</li>
+                                <li>Visual identity system (Threshold, color, typography, motion)</li>
+                                <li>Sonic identity (The Pulse) with 3 variations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-marker"><span>Phase 2</span></div>
+                        <div class="phase-content">
+                            <h4>Application — Weeks 7-12</h4>
+                            <ul>
+                                <li>UI component library for TV, mobile, controller</li>
+                                <li>Marketing toolkit (templates, guidelines, asset library)</li>
+                                <li>Launch campaign creative direction</li>
+                                <li>Internal brand book for Netflix teams</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-marker"><span>Phase 3</span></div>
+                        <div class="phase-content">
+                            <h4>Evolution — Ongoing</h4>
+                            <ul>
+                                <li>Quarterly brand reviews</li>
+                                <li>Expansion guidelines for new interactive formats</li>
+                                <li>Training sessions for internal creative teams</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Naming Validation -->
+        <div class="slide" data-slide="14">
+            <div class="slide-content">
+                <p class="eyebrow">Validation</p>
+                <h2>"Play on Netflix" is correct.</h2>
+                <h3>Here's why we agree.</h3>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <table>
+                        <tr>
+                            <th>Option</th>
+                            <th>Pros</th>
+                            <th>Cons</th>
+                        </tr>
+                        <tr>
+                            <td>Netflix Games</td>
+                            <td>Clear category</td>
+                            <td>Creates sub-brand confusion</td>
+                        </tr>
+                        <tr>
+                            <td>Netflix Cloud Gaming</td>
+                            <td>Technically accurate</td>
+                            <td>Jargon, intimidating</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--netflix-red); font-weight: 600;">Play on Netflix</td>
+                            <td>Action-oriented, inclusive</td>
+                            <td>Needs visual distinction</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p style="margin-top: 40px; font-size: 20px;"><strong style="color: #fff;">Our job:</strong> Give "Play on Netflix" a visual and sonic signature so distinctive that confusion with the standard play button is <span class="highlight">impossible</span>.</p>
+
+                <p style="font-size: 18px;">The phrase stays simple. The <em>experience</em> becomes unmistakable.</p>
+            </div>
+        </div>
+
+        <!-- Slide 15: The Ask -->
+        <div class="slide final-slide" data-slide="15">
+            <div class="slide-content">
+                <p class="eyebrow">The Ask</p>
+                <h2>We want to build this with you.</h2>
+                <p>Not for you. <em>With you.</em></p>
+                <p style="color: var(--netflix-light);">Netflix has always understood that the best entertainment feels effortless. The technology disappears. The story remains.</p>
+                <p style="color: var(--netflix-light);">"Play on Netflix" deserves a brand that does the same—one where the interaction feels so native that members don't think about "gaming" at all.</p>
+                <p style="font-size: 28px; color: #fff; margin-top: 30px;">They just... <span class="highlight">keep going.</span></p>
+
+                <div style="margin-top: 50px;">
+                    <div class="logo" style="margin-bottom: 20px;">Mucho</div>
+                    <p style="color: var(--netflix-gray); font-size: 16px;">From Watching to Playing: One Netflix</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <button class="nav-btn" id="prevBtn">←</button>
+        <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">15</span></span>
+        <button class="nav-btn" id="nextBtn">→</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 1;
+
+        const progressBar = document.getElementById('progress');
+        const currentSlideEl = document.getElementById('currentSlide');
+        const totalSlidesEl = document.getElementById('totalSlides');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        totalSlidesEl.textContent = totalSlides;
+
+        function updateSlide(direction) {
+            const prevSlide = currentSlide;
+
+            if (direction === 'next' && currentSlide < totalSlides) {
+                currentSlide++;
+            } else if (direction === 'prev' && currentSlide > 1) {
+                currentSlide--;
+            } else if (typeof direction === 'number') {
+                currentSlide = direction;
+            }
+
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index + 1 < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+
+            // Update counter
+            currentSlideEl.textContent = currentSlide;
+
+            // Update button states
+            prevBtn.style.opacity = currentSlide === 1 ? '0.3' : '1';
+            nextBtn.style.opacity = currentSlide === totalSlides ? '0.3' : '1';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                updateSlide('next');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                updateSlide('prev');
+            }
+        });
+
+        // Button navigation
+        prevBtn.addEventListener('click', () => updateSlide('prev'));
+        nextBtn.addEventListener('click', () => updateSlide('next'));
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    updateSlide('next');
+                } else {
+                    updateSlide('prev');
+                }
+            }
+        }
+
+        // Initialize
+        updateSlide(1);
+    </script>
+</body>
+</html>
